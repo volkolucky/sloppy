@@ -1,0 +1,15 @@
+
+ 
+scene_config = {
+	begin_pos = { x = -2500, z = -2500 },	 
+	size = { x = 5000, z = 5000 },			 
+	born_pos = { x = 672, y = 56, z = 624 },			 
+	born_rot = { x = 0, y = 0, z = 0 }					 
+}
+
+blocks = { }
+
+ 
+groups = {
+
+}

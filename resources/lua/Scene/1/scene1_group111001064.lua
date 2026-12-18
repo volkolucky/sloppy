@@ -1,0 +1,53 @@
+ 
+ 
+ 
+ 
+ 
+
+ 
+monsters = {
+	{ config_id = 118, monster_id = 20103026, pos = { x = 179.7, y = 20.2, z = 798.1 }, rot = { x = 0.0, y = 0.0, z = 0.0 }, level = 21 },
+	{ config_id = 125, monster_id = 20103027, pos = { x = 182.2, y = 20.0, z = 806.4 }, rot = { x = 0.0, y = 206.3, z = 0.0 }, level = 22 },
+	{ config_id = 126, monster_id = 20103027, pos = { x = 170.4, y = 20.6, z = 806.2 }, rot = { x = 0.0, y = 266.3, z = 0.0 }, level = 22 }
+}
+
+ 
+npcs = {
+}
+
+ 
+gadgets = {
+}
+
+ 
+regions = {
+}
+
+ 
+triggers = {
+}
+
+ 
+variables = {
+}
+
+ 
+ 
+ 
+ 
+ 
+
+ 
+init_config = {
+	monsters = { 118, 125, 126 },
+	npcs = { },
+	gadgets = { },
+	regions = { },
+	triggers = { }
+}
+
+ 
+ 
+ 
+ 
+ 

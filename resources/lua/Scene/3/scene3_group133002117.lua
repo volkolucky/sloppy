@@ -1,0 +1,69 @@
+ 
+ 
+ 
+ 
+ 
+
+ 
+monsters = {
+	{ config_id = 298, monster_id = 28030101, pos = { x = 1710.8, y = 274.7, z = -717.4 }, rot = { x = 0.0, y = 0.0, z = 0.0 }, level = 0, pose_id = 2 },
+	{ config_id = 299, monster_id = 28030101, pos = { x = 1710.7, y = 274.5, z = -715.0 }, rot = { x = 0.0, y = 205.9, z = 0.0 }, level = 0, pose_id = 2 },
+	{ config_id = 300, monster_id = 28030101, pos = { x = 1711.9, y = 273.4, z = -707.0 }, rot = { x = 0.0, y = 0.0, z = 0.0 }, level = 0, pose_id = 2 }
+}
+
+ 
+npcs = {
+}
+
+ 
+gadgets = {
+}
+
+ 
+regions = {
+}
+
+ 
+triggers = {
+}
+
+ 
+variables = {
+}
+
+ 
+ 
+ 
+ 
+ 
+
+ 
+init_config = {
+	suite = 1,
+	rand_suite = true,
+	npcs = { }
+}
+
+ 
+ 
+ 
+ 
+ 
+
+suites = {
+	{
+		 
+		 
+		monsters = { 298, 299, 300 },
+		gadgets = { },
+		regions = { },
+		triggers = { },
+		rand_weight = 100
+	}
+}
+
+ 
+ 
+ 
+ 
+ 

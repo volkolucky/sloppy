@@ -1,0 +1,70 @@
+ 
+ 
+ 
+ 
+ 
+
+ 
+monsters = {
+}
+
+ 
+npcs = {
+}
+
+ 
+gadgets = {
+	{ config_id = 334, gadget_id = 70900042, pos = { x = 2252.3, y = 269.9, z = -263.9 }, rot = { x = 30.4, y = 53.6, z = 12.1 }, level = 1 },
+	{ config_id = 335, gadget_id = 70900042, pos = { x = 2263.3, y = 269.5, z = -264.2 }, rot = { x = 0.0, y = 141.5, z = 23.0 }, level = 1 },
+	{ config_id = 336, gadget_id = 70900042, pos = { x = 2252.0, y = 270.5, z = -256.7 }, rot = { x = 0.0, y = 355.9, z = 0.0 }, level = 1 },
+	{ config_id = 337, gadget_id = 70900042, pos = { x = 2263.9, y = 269.5, z = -255.5 }, rot = { x = 30.0, y = 264.2, z = 357.5 }, level = 1 }
+}
+
+ 
+regions = {
+}
+
+ 
+triggers = {
+}
+
+ 
+variables = {
+}
+
+ 
+ 
+ 
+ 
+ 
+
+ 
+init_config = {
+	suite = 1,
+	rand_suite = true,
+	npcs = { }
+}
+
+ 
+ 
+ 
+ 
+ 
+
+suites = {
+	{
+		 
+		 
+		monsters = { },
+		gadgets = { 334, 335, 336, 337 },
+		regions = { },
+		triggers = { },
+		rand_weight = 100
+	}
+}
+
+ 
+ 
+ 
+ 
+ 

@@ -1,0 +1,70 @@
+ 
+ 
+ 
+ 
+ 
+
+ 
+monsters = {
+	{ config_id = 15, monster_id = 20010901, pos = { x = 21.9, y = 4.0, z = -151.0 }, rot = { x = 0.0, y = 90.0, z = 0.0 }, level = 20, disableWander = true },
+	{ config_id = 16, monster_id = 20010801, pos = { x = 22.4, y = 4.0, z = -152.4 }, rot = { x = 0.0, y = 90.0, z = 0.0 }, level = 20, disableWander = true },
+	{ config_id = 17, monster_id = 20010801, pos = { x = 21.2, y = 4.0, z = -149.4 }, rot = { x = 0.0, y = 90.0, z = 0.0 }, level = 20, disableWander = true },
+	{ config_id = 18, monster_id = 20010801, pos = { x = 23.0, y = 4.0, z = -148.7 }, rot = { x = 0.0, y = 90.0, z = 0.0 }, level = 20, disableWander = true }
+}
+
+ 
+npcs = {
+}
+
+ 
+gadgets = {
+}
+
+ 
+regions = {
+}
+
+ 
+triggers = {
+}
+
+ 
+variables = {
+}
+
+ 
+ 
+ 
+ 
+ 
+
+ 
+init_config = {
+	suite = 1,
+	rand_suite = true,
+	npcs = { }
+}
+
+ 
+ 
+ 
+ 
+ 
+
+suites = {
+	{
+		 
+		 
+		monsters = { 15, 16, 17, 18 },
+		gadgets = { },
+		regions = { },
+		triggers = { },
+		rand_weight = 100
+	}
+}
+
+ 
+ 
+ 
+ 
+ 

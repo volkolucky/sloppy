@@ -1,8 +1,0 @@
-syntax = "proto3";
-
-import "AbilitySyncStateInfo.proto";
-
-message TeamEnterSceneInfo {
-	uint32 teamEntityId = 1;
-	AbilitySyncStateInfo teamAbilityInfo = 2;
-}

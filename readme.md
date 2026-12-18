@@ -1,72 +1,57 @@
-# Soggy
+# Sloppy Lite
 
-Experimental server emulator for a game I forgot its name 💀
+Экспериментальный серверный эмулятор для одного игрока и одной аниме-игры, название которой я забыл 💀
 
-![soggy cat](static/soggy_cat.png "soggy cat")
+Создан для клиента CBT1 на основе [Soggy](https://github.com/LDAsuku/soggy).
 
-[Setup & Documentation](https://nitter.pussthecat.org/sillysoggycat/)
+![sloppy cat](static/sloppy_cat.png "sloppy cat")
 
-## Building on GNU/Linux
+## Сборка на GNU/Linux
 
 ```sh
-# install dependencies (ubuntu)
-apt install build-essential cmake libprotobuf-dev protobuf-compiler liblua5.3-dev
-# install dependencies (arch linux)
-pacman -S cmake protobuf lua
-# setup for build
-cmake -B build
-# build
-cmake --build build -j8
+# установка зависимостей (Ubuntu)
+sudo apt install build-essential cmake libprotobuf-dev protobuf-compiler liblua5.4-dev libabsl-dev
+
+# установка зависимостей (Arch Linux)
+sudo pacman -S --needed base-devel cmake protobuf lua abseil-cpp
+
+# сборка
+bash build-linux.sh
 ```
 
-## Building with Visual Studio on Microsoft Windows
+Сервер будет собран в `build/sloppy`. Необходимы компилятор C++17, Protobuf и Lua 5.4.
 
-Make sure you've selected "C++ CMake tools for Windows" in the Visual Studio installer.
+## Сборка на Microsoft Windows
 
-Install vcpkg [according to their documentation](https://vcpkg.io/en/getting-started.html).
+Установи Visual Studio 2022 с компонентом **«Разработка классических приложений на C++»**, CMake и Git. Настрой [vcpkg](https://learn.microsoft.com/en-us/vcpkg/get_started/get-started) и укажи путь к нему в `VCPKG_ROOT`:
 
 ```powershell
-# install dependencies (vcpkg)
-vcpkg install protobuf lua[cpp]:x64-windows
+git clone https://github.com/microsoft/vcpkg.git "$HOME\vcpkg"
+& "$HOME\vcpkg\bootstrap-vcpkg.bat"
+$env:VCPKG_ROOT = "$HOME\vcpkg"
+
+# сборка
+.\build-windows.cmd
 ```
 
-Open the folder in Visual Studio and build it.
+Зависимости перечислены в `vcpkg.json`. Исполняемый файл будет собран в `build-windows\Release\sloppy.exe`.
 
-## Building with MSYS2/MinGW on Microsoft Windows
+## Запуск
 
-Use the MINGW64 terminal.
+На Windows запусти `Sloppy-Lite.bat` или `start-server.bat`. На Linux запусти сервер из папки проекта:
 
 ```sh
-# install dependencies
-pacman -S ${MINGW_PACKAGE_PREFIX}-{toolchain,cmake,protobuf,lua}
-# prepare for build
-cmake -B build -G "Unix Makefiles"
-# build
-cmake --build build -j8
+./build/sloppy
 ```
 
-## Running
+Файл `sloppy.cfg` и папки `resources` и `data` должны находиться в папке проекта. Введи `help` в консоли сервера, чтобы посмотреть доступные команды, или `stop`, чтобы остановить сервер.
 
-Put the `resources` directory and `soggy.cfg` in the current working directory and run soggy. Enter `help` in the interactive prompt to see a list of commands.
+При запуске на Windows в браузере по умолчанию откроется кот по адресу `http://127.0.0.1:12401/`. Порт и настройки игрока можно изменить в `sloppy.cfg`.
 
-`dispatch.py` is obsolete. The game server has a built-in dispatch server now.
+Если клиенту нужна локальная маршрутизация SDK/dispatch, используй `Sloppy-Lite-With-Routing.bat`. Он временно изменяет файл hosts в Windows и запускает локальный HTTPS-прокси. Для этого нужны права администратора, Python 3 и OpenSSL. Совместимость клиента с локальным TLS пока не подтверждена.
 
-Resources can be found on the repo wiki.
+## Примечания
 
-## Client patches
+Сервер рассчитан на одного локального игрока. Игровой клиент в комплект не входит. Сделай резервную копию папки `data`, прежде чем заменять предыдущую установку или делиться сохранениями.
 
-```
-=== GS.exe
-# disable AC
-(VA=0x140ef5080, fileoffset=0xef4480) = c3
-
-=== GS_Data/Native/UserAssembly.dll
-# sprint nocd
-(VA=0x1802d1ef0, fileoffset=0x2d12f0) = b0 01 c3
-# skill nocd
-(VA=0x181ac998c, fileoffset=0x1ac8d8c) = 66 0f ef ff
-# skip update checks for slightly faster load time
-(VA=0x18213221b, fileoffset=0x213161b) = 90 90 90 90 90 90
-# kill paimon
-(VA=0x182083430, fileoffset=0x2082830) = c3
-```
+Windows-сборка проверена под Wine; сборка через Visual Studio и игра с реальным клиентом CBT1 пока не проверены.
